@@ -1,0 +1,67 @@
+name: PAIRMAP - Molecular Property Prediction
+
+# Data paths
+train_X: data_index/train_data/ESOL/ESOL_fold_0_train/
+valid_X: data_index/valid_data/ESOL/ESOL_fold_0_valid/
+test_X: data_index/test_data/ESOL/ESOL_fold_0_test/
+
+train_Y: data_index/train_data/ESOL/ESOL_fold_0_train-Y.npy
+valid_Y: data_index/valid_data/ESOL/ESOL_fold_0_valid-Y.npy
+test_Y: data_index/test_data/ESOL/ESOL_fold_0_test-Y.npy
+
+# Task type
+Regression: True
+Classification: False
+use_distance: True
+
+# ============================================================================
+# PAIRMAP创新参数
+# ============================================================================
+use_pairmap: True  # 是否使用PAIRMAP (False则使用原始APAN)
+
+# 创新1: Geometric Pair Encoding
+use_geometric_encoding: True
+num_rbf_basis: 32          # Learnable radial basis functions数量
+num_angular_basis: 16      # Learnable angular basis数量
+geometric_cutoff: 10.0     # 几何编码的截断距离(Å)
+
+# 创新2: Geometric Triangular Attention
+use_geometric_triangular: True
+num_gta_layers: 2          # GTA层数
+
+# 创新3: Hierarchical Pair Pooling
+use_hierarchical_pooling: True
+distance_thresholds: [2.0, 4.0, 6.0]  # 分层距离阈值(Å)
+
+# Pair representation
+pair_dim: 128              # Pair representation维度
+
+# ============================================================================
+# 原有参数
+# ============================================================================
+msa_blocks_num: 0
+evo_blocks_num: 1
+output_dim: 1
+pocket_atoms: 100
+ligand_atoms: 100
+embed_dims: 16
+hidden_dims: 300
+attention_heads: 8
+
+# Training
+scheduler: cosine
+learning_rate: 0.001
+batch_size: 32
+weight_decay: 0.011
+warmup_steps: 1
+accum_steps: 10
+grad_norm: 2.5
+best_loss: False
+log_wandb: True
+early_stopping_step: 30
+save_checkpoints: True
+training_steps: 250
+max_epochs: 9999
+
+# 3D coordinates (QM任务自动使用)
+use_3d_coords: True  # QM7/8/9会自动使用，其他任务可设为False
